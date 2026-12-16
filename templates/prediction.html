@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Churn Prediction | ChurnIQ{% endblock %}
+{% block page_title %}AI Churn Prediction{% endblock %}
+{% block content %}
+<div class="page-content"><div class="page-heading"><div><h2>Predict individual customer churn</h2><p>Enter customer attributes to generate a live probability score.</p></div></div>
+<div class="row g-4"><div class="col-lg-8"><div class="panel"><form method="post" class="row g-3">{% include "_customer_fields.html" %}<div class="col-12"><button class="btn btn-primary"><i class="bi bi-stars"></i> Generate prediction</button></div></form></div></div>
+<div class="col-lg-4">{% if result %}<div class="panel result-panel"><div class="risk-ring {{ result.risk_category|lower }}"><strong>{{ (result.probability*100)|round(1) }}%</strong><span>churn probability</span></div><h3>{{ 'Likely to churn' if result.prediction=='Yes' else 'Likely to stay' }}</h3><span class="badge {{ 'danger' if result.risk_category=='High' else 'warning' }}">{{ result.risk_category }} risk</span><h5>Influencing factors</h5><ul>{% for factor in result.factors %}<li>{{ factor }}</li>{% endfor %}</ul><h5>Recommended actions</h5><ul>{% for action in result.actions %}<li>{{ action }}</li>{% endfor %}</ul></div>{% else %}<div class="panel empty-result"><i class="bi bi-stars"></i><h3>Ready to analyze</h3><p>Complete the customer profile to receive a real ML prediction.</p></div>{% endif %}</div></div></div>
+{% endblock %}
+

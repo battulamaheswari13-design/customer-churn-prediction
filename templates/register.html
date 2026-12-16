@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Register | ChurnIQ{% endblock %}
+{% block content %}
+<section class="auth-page">
+  <div class="auth-panel">
+    <div class="auth-brand"><i class="bi bi-graph-up-arrow"></i> Churn<span>IQ</span></div>
+    <h2>Create your account</h2><p>Start building smarter retention strategies.</p>
+    <form method="post">
+      <label>Username</label><input class="form-control" name="username" minlength="2" autocomplete="username" required>
+      <label>Email address</label><input class="form-control" type="email" name="email" required>
+      <label>Password</label><input class="form-control" type="password" name="password" minlength="8" required>
+      <button class="btn btn-primary w-100 mt-4">Create account <i class="bi bi-arrow-right"></i></button>
+    </form>
+    <p class="auth-switch">Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+  </div>
+  <div class="auth-visual"><div><span>Professional retention analytics</span><h1>Know why customers<br>leave—and act.</h1><p>Four ML models. One clear retention strategy.</p></div></div>
+</section>
+{% endblock %}
+

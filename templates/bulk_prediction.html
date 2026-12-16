@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Bulk Prediction | ChurnIQ{% endblock %}
+{% block page_title %}Bulk Churn Prediction{% endblock %}
+{% block content %}
+<div class="page-content"><div class="page-heading"><div><h2>Predict multiple customers</h2><p>Upload a validated CSV and download all prediction results.</p></div></div>
+<div class="panel upload-zone"><form method="post" enctype="multipart/form-data"><i class="bi bi-cloud-arrow-up"></i><h3>Upload customer dataset</h3><p>CSV files up to 10 MB</p><input class="form-control" type="file" name="file" accept=".csv" required><button class="btn btn-primary mt-3">Run predictions</button></form></div>
+{% if results %}<div class="panel mt-4"><div class="table-toolbar"><h3>Prediction results</h3><a class="btn btn-outline-primary" href="{{ url_for('prediction.bulk_export') }}"><i class="bi bi-download"></i> Download CSV</a></div><div class="table-responsive"><table class="table"><thead><tr><th>Customer</th><th>Prediction</th><th>Probability</th><th>Risk</th></tr></thead><tbody>{% for row in results %}<tr><td>{{ row.customer_id }}</td><td>{{ row.prediction }}</td><td>{{ row.probability }}%</td><td><span class="badge {{ 'danger' if row.risk_category=='High' else 'warning' }}">{{ row.risk_category }}</span></td></tr>{% endfor %}</tbody></table></div></div>{% endif %}
+</div>{% endblock %}
+

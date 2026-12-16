@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | ChurnIQ{% endblock %}
+{% block page_title %}Executive Dashboard{% endblock %}
+{% block content %}
+<div class="page-content">
+  <div class="page-heading"><div><h2>Customer retention overview</h2><p>Monitor churn signals and customer health in real time.</p></div><a class="btn btn-primary" href="{{ url_for('prediction.individual') }}"><i class="bi bi-stars"></i> Predict customer</a></div>
+  <div class="metrics-grid">
+    {% for label,value,icon,color in [('Total customers',metrics.total,'bi-people','blue'),('Active customers',metrics.active,'bi-person-check','green'),('Churned customers',metrics.churned,'bi-person-x','red'),('Churn rate',metrics.churn_rate|string+'%','bi-percent','purple'),('High-risk customers',metrics.high_risk,'bi-exclamation-triangle','amber'),('Average LTV','$'+metrics.average_ltv|string,'bi-currency-dollar','cyan')] %}
+    <div class="metric-card"><div class="metric-icon {{ color }}"><i class="bi {{ icon }}"></i></div><div><small>{{ label }}</small><h3>{{ value }}</h3></div></div>
+    {% endfor %}
+  </div>
+  <div class="row g-4 mt-1">
+    <div class="col-lg-8"><div class="panel"><div class="panel-head"><div><h3>Churn distribution</h3><p>Customer status overview</p></div></div><canvas id="distributionChart" data-values='{{ [churn_distribution.No,churn_distribution.Yes]|tojson }}'></canvas></div></div>
+    <div class="col-lg-4"><div class="panel"><div class="panel-head"><div><h3>Customer health</h3><p>Retention performance</p></div></div><div class="health-score"><strong>{{ 100-metrics.churn_rate }}%</strong><span>Retention rate</span></div><div class="progress"><div class="progress-bar" style="width:{{ 100-metrics.churn_rate }}%"></div></div></div></div>
+  </div>
+  <div class="row g-4 mt-1">
+    <div class="col-lg-7"><div class="panel"><div class="panel-head"><div><h3>Contract-wise churn</h3><p>Churned customers by contract type</p></div></div><canvas id="contractChart" data-values='{{ contract_counts|tojson }}'></canvas></div></div>
+    <div class="col-lg-5"><div class="panel"><div class="panel-head"><div><h3>Retention insight</h3><p>Priority recommendation</p></div></div><div class="insight-card"><i class="bi bi-lightning-charge"></i><h4>Act on month-to-month risk</h4><p>Customers on flexible contracts and short tenure are the most actionable churn segment.</p><a href="{{ url_for('dashboard.analytics') }}">View full analytics <i class="bi bi-arrow-right"></i></a></div></div></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script>initDashboardCharts();</script>{% endblock %}
+

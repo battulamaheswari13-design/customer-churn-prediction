@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Analytics | ChurnIQ{% endblock %}
+{% block page_title %}Churn Analytics{% endblock %}
+{% block content %}
+<div class="page-content"><div class="page-heading"><div><h2>Customer churn analysis</h2><p>Explore patterns across contracts, tenure, charges, and services.</p></div></div>
+<div class="row g-4"><div class="col-lg-6"><div class="panel"><h3>Contract churn analysis</h3><canvas id="analyticsContract" data-values='{{ groups|tojson }}'></canvas></div></div><div class="col-lg-6"><div class="panel"><h3>Churn by tenure</h3><canvas id="tenureChart" data-values='{{ customers|map(attribute='tenure')|list|tojson }}' data-churn='{{ customers|map(attribute='churn')|list|tojson }}'></canvas></div></div></div>
+<div class="row g-4 mt-1"><div class="col-12"><div class="panel insight-card"><i class="bi bi-lightning-charge"></i><h4>Business insight</h4><p>Month-to-month customers with tenure under 12 months have the strongest actionable churn signal. Prioritize contract conversion, onboarding support, and targeted price-value communication.</p></div></div></div></div>
+{% endblock %}
+{% block scripts %}<script>initAnalyticsCharts();</script>{% endblock %}
+

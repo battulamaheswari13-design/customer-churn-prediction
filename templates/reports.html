@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Reports | ChurnIQ{% endblock %}
+{% block page_title %}Reports & Model Evaluation{% endblock %}
+{% block content %}
+<div class="page-content"><div class="page-heading"><div><h2>Reports center</h2><p>Export customer records and review machine learning performance.</p></div><a class="btn btn-primary" href="{{ url_for('reports.pdf') }}"><i class="bi bi-file-earmark-pdf"></i> Download PDF</a></div>
+<div class="row g-4"><div class="col-lg-7"><div class="panel"><div class="panel-head"><div><h3>Model performance</h3><p>Best model: {{ best_model }}</p></div></div>{% if metrics %}<div class="table-responsive"><table class="table"><thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th></tr></thead><tbody>{% for name,m in metrics.items() %}<tr><td>{{ name }}</td><td>{{ m.accuracy }}</td><td>{{ m.precision }}</td><td>{{ m.recall }}</td><td>{{ m.f1 }}</td><td>{{ m.roc_auc }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state">Train the model with <code>python -m ml.train_model</code>.</div>{% endif %}</div></div><div class="col-lg-5"><div class="panel"><h3>Recent predictions</h3>{% for item in history %}<div class="history-item"><span>{{ item.customer_id }}</span><b>{{ item.risk_category }}</b><small>{{ item.created_at }}</small></div>{% else %}<p class="empty-state">No prediction history.</p>{% endfor %}</div></div></div>
+</div>{% endblock %}
